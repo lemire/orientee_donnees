@@ -474,3 +474,67 @@ summary:focus-visible,
   border-left: 3px solid var(--accent);
   background: var(--gray-100);
 }
+
+/* ============================================================
+   Menu latéral foncé, avec la « couverture » du cours en tête
+   (même esprit que les sites des manuels Godin & Lemire).
+   ============================================================ */
+.book-menu .book-menu-content {
+  --menu-bg: #121735;
+  --menu-fg: #dde2ff;
+  --menu-accent: #aab6ff; /* indigo éclairci : 8,9:1 sur le fond */
+  background: var(--menu-bg);
+  color: var(--menu-fg);
+  /* Sur grand écran, le thème centre la page : on prolonge le fond
+     jusqu'au bord gauche de la fenêtre plutôt que d'y laisser du blanc. */
+  box-shadow: -50vw 0 0 50vw var(--menu-bg);
+  --icon-filter: brightness(0) invert(1);
+}
+@media screen and (max-width: 56rem) {
+  .book-menu .book-menu-content { background: #121735; }
+}
+.book-menu-content nav a,
+.book-menu-content nav label { color: var(--menu-fg); }
+.book-menu-content nav a:hover {
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+}
+.book-menu-content nav a.active {
+  color: var(--menu-accent);
+  background: rgba(170, 182, 255, .14);
+}
+.book-menu-content img.book-icon,
+.book-menu-content svg.book-icon { filter: brightness(0) invert(1); opacity: .85; }
+.book-menu-content a:focus-visible,
+.book-menu-content input:focus-visible { outline-color: var(--menu-accent); }
+
+.book-menu-content .book-search input {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .22);
+  color: #fff;
+}
+.book-menu-content .book-search input::placeholder { color: #aeb6d8; opacity: 1; }
+
+/* La carte du cours */
+.course-cover-brand { margin: 0 0 1rem; }
+.course-cover-brand a {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border-radius: 8px;
+}
+.course-cover-brand a:hover { background: none; }
+.book-brand.course-cover-brand img.course-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.course-cover-brand .course-title { display: none; }
+
+/* En-tête mobile : le titre en texte, sans la carte. */
+.book-header .book-brand.course-cover-brand img.course-cover { display: none; }
+.book-header .course-cover-brand { margin: 0; }
+.book-header .course-cover-brand .course-title { display: inline; color: var(--heading-color); }

@@ -1,10 +1,10 @@
-{{/* Surcouche : le logo est purement décoratif (le titre du site suit en
-     texte), donc alt vide plutôt que « Logo ». */}}
-<div class="book-brand">
-  <a class="flex align-center" href="{{ partial "docs/links/home" . }}">
-    {{- with .Site.Params.BookLogo -}}
-    <img src="{{ . | relURL }}" alt="" />
-    {{- end -}}
-    <span>{{ .Site.Title }}</span>
+{{/* Surcouche : en tête du menu latéral, une « couverture » du cours
+     (static/images/couverture-cours.svg) qui mène à l'accueil. Le titre en
+     texte ne s'affiche que dans l'en-tête mobile, où la carte serait trop
+     grande ; dans le menu, l'image porte le titre et son texte de remplacement. */}}
+<div class="book-brand course-cover-brand">
+  <a href="{{ partial "docs/links/home" . }}">
+    <img class="course-cover" src="{{ "images/couverture-cours.svg" | relURL }}" alt="{{ .Site.Title }} : accueil du cours" width="400" height="300" />
+    <span class="course-title">{{ .Site.Title }}</span>
   </a>
 </div>
